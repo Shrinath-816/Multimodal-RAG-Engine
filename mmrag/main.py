@@ -41,6 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        """Build the shared engine when the application starts and keep it for the app lifetime."""
         app.state.engine = await build_engine(resolved)
         yield
 
@@ -48,18 +49,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/health")
     async def health(request: Request):
+        """Report application liveness and basic engine state."""
         return request.app.state.engine.api.health()
 
     @app.get("/dashboard", response_class=HTMLResponse)
     async def dashboard():
+        """Serve the browser dashboard HTML."""
         return HTMLResponse(DASHBOARD_HTML)
 
     @app.get("/api/metrics")
     async def metrics(request: Request):
+        """Return cost, latency, reliability, and knowledge-base metrics."""
         return request.app.state.engine.api.metrics()
 
     @app.get("/api/tickets")
     async def tickets(request: Request, limit: int = 20):
+        """Return recent ticket summaries, bounded to a safe result size."""
         return request.app.state.engine.api.recent_tickets(max(1, min(limit, 200)))
 
     @app.post("/tickets")
@@ -69,6 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         image: UploadFile | None = File(default=None),
         audio: UploadFile | None = File(default=None),
     ):
+        """Accept text, image, or audio multipart inputs and process them as one ticket."""
         image_bytes = await image.read() if image else None
         audio_bytes = await audio.read() if audio else None
         result = await request.app.state.engine.api.submit(
@@ -82,6 +88,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.websocket("/ws/voice")
     async def voice_stream(websocket: WebSocket):
+        """Stream raw PCM16 chunks, endpoint utterances, and submit each as a voice ticket."""
         await websocket.accept()
         engine = websocket.app.state.engine
         session = VoiceStreamSession()

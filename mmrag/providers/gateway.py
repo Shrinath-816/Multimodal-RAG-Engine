@@ -30,6 +30,7 @@ class ReliabilityCounters:
     failures: int = 0
 
     def to_dict(self) -> dict:
+        """Serialize resilience counters for API and dashboard output."""
         return {
             "calls": self.calls,
             "retries": self.retries,
@@ -53,6 +54,7 @@ class Resilient:
         backoff: float,
         counters: ReliabilityCounters,
     ) -> None:
+        """Initialize candidate providers, timeout, retry, backoff, and counters."""
         if not candidates:
             raise ValueError("Resilient requires at least one candidate.")
         self._candidates = list(candidates)
@@ -100,6 +102,7 @@ class ResilientChat(Resilient):
     """Resilient text completion."""
 
     async def complete(self, system: str, user: str) -> ChatResult:
+        """Complete text through the resilient call layer."""
         return await self.call("complete", system, user)
 
 
@@ -107,6 +110,7 @@ class ResilientVision(Resilient):
     """Resilient image understanding."""
 
     async def describe(self, image_data_url: str, instruction: str) -> ChatResult:
+        """Describe an image through the resilient call layer."""
         return await self.call("describe", image_data_url, instruction)
 
 
@@ -114,6 +118,7 @@ class ResilientEmbedder(Resilient):
     """Resilient embedding — construct with a SINGLE candidate (no cross-model fallback)."""
 
     async def embed(self, texts: list[str]) -> EmbedResult:
+        """Embed text through the resilient call layer."""
         return await self.call("embed", texts)
 
 
@@ -121,4 +126,5 @@ class ResilientSTT(Resilient):
     """Resilient speech-to-text."""
 
     async def transcribe(self, audio: bytes, filename: str, mime: str) -> TranscriptResult:
+        """Transcribe audio through the resilient call layer."""
         return await self.call("transcribe", audio, filename, mime)

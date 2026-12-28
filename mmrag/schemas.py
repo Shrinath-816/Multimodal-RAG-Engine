@@ -59,7 +59,9 @@ class ExtractionValidationError(Exception):
     """
 
     def __init__(self, problems: list[str]) -> None:
-        super().__init__("; ".join(problems))
+        """Initialize the exception with all validation problems found in the payload."""
+        super().__init__(
+            "; ".join(problems))
         self.problems = problems
 
 

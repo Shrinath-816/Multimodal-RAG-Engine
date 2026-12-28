@@ -54,6 +54,7 @@ class TicketAPI:
         settings: Settings,
         index: KnowledgeIndex,
     ) -> None:
+        """Initialize the API with the pipeline, ledger, counters, settings, and knowledge index."""
         self._pipeline = pipeline
         self._ledger = ledger
         self._counters = counters

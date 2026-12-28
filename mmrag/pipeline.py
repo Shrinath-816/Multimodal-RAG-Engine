@@ -103,6 +103,8 @@ class TicketPipeline:
         extractor: StructuredExtractor,
         counters: ReliabilityCounters,
     ) -> None:
+        """Initialize shared pipeline dependencies and per-engine counters."""
+        self.settings = settings
         self._settings = settings
         self._pricing = pricing
         self._ledger = ledger
@@ -112,7 +114,6 @@ class TicketPipeline:
         self._extractor = extractor
         self._counters = counters
         self.rejected_total = 0  # invalid-input tickets; they consume nothing so they are not in the ledger
-
     async def _run_image(self, ticket_id: str, data: bytes, budget: TicketBudget):
         analysis = await self._image_channel.analyze(data)
         record_paid_call(

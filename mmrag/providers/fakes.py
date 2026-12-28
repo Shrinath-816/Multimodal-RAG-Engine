@@ -73,6 +73,7 @@ class FakeEmbedder:
     DIM = 64
 
     async def embed(self, texts: list[str]) -> EmbedResult:
+        """Create deterministic hashed bag-of-words vectors for demo text."""
         vectors = []
         total = 0
         for text in texts:
@@ -111,6 +112,7 @@ class FakeVision:
         return hashlib.sha256(raw).digest()[0] % len(_VLM_SCENARIOS)
 
     async def describe(self, image_data_url: str, instruction: str) -> ChatResult:
+        """Select a canned image scenario and return synthetic vision JSON."""
         try:
             raw = base64.b64decode(image_data_url.split(",", 1)[1])
         except Exception:  # noqa: BLE001 - malformed data URL: fall back to scenario 0
@@ -129,6 +131,7 @@ class FakeSTT:
     model = "demo-stt"
 
     async def transcribe(self, audio: bytes, filename: str, mime: str) -> TranscriptResult:
+        """Return a marker-selected, printable-text, or canned demo transcript."""
         marker = re.search(rb"TRANSCRIPT:(\d)", audio)
         text = None
         seconds = None
@@ -167,6 +170,7 @@ class RuleBasedChat:
     ]
 
     async def complete(self, system: str, user: str) -> ChatResult:
+        """Apply demo keyword rules and emit a schema-shaped extraction JSON."""
         blocks = re.findall(r"<untrusted_[a-z_]+>\n(.*?)\n</untrusted_[a-z_]+>", user, flags=re.S)
         evidence = " ".join(blocks)
         lowered = evidence.lower()

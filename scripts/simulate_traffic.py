@@ -40,11 +40,13 @@ VOICE_LINES = [
 
 
 def load_text_tickets(path: str) -> list[str]:
+    """Load text ticket strings from a JSON file."""
     with open(path, encoding="utf-8") as handle:
         return [e["text"] for e in json.load(handle) if "text" in e]
 
 
 def main() -> None:
+    """Send synthetic tickets to a running server according to command-line options."""
     parser = argparse.ArgumentParser(description="Send synthetic tickets to a running server.")
     parser.add_argument("--url", default="http://localhost:8000")
     parser.add_argument("--count", type=int, default=20)

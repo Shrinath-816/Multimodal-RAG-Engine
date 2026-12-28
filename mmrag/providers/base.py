@@ -51,7 +51,9 @@ class ChatModel(Protocol):
 
     model: str
 
-    async def complete(self, system: str, user: str) -> ChatResult: ...
+    async def complete(self, system: str, user: str) -> ChatResult:
+        """Complete a text prompt with system and user messages."""
+        ...
 
 
 class VisionModel(Protocol):
@@ -59,7 +61,9 @@ class VisionModel(Protocol):
 
     model: str
 
-    async def describe(self, image_data_url: str, instruction: str) -> ChatResult: ...
+    async def describe(self, image_data_url: str, instruction: str) -> ChatResult:
+        """Describe an image supplied as a data URL for the given instruction."""
+        ...
 
 
 class Embedder(Protocol):
@@ -67,7 +71,9 @@ class Embedder(Protocol):
 
     model: str
 
-    async def embed(self, texts: list[str]) -> EmbedResult: ...
+    async def embed(self, texts: list[str]) -> EmbedResult:
+        """Embed text strings into vectors and return token usage."""
+        ...
 
 
 class SpeechToText(Protocol):
@@ -75,4 +81,6 @@ class SpeechToText(Protocol):
 
     model: str
 
-    async def transcribe(self, audio: bytes, filename: str, mime: str) -> TranscriptResult: ...
+    async def transcribe(self, audio: bytes, filename: str, mime: str) -> TranscriptResult:
+        """Transcribe a complete audio payload and report audio usage."""
+        ...

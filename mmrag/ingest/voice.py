@@ -70,6 +70,7 @@ class VoiceStreamSession:
     """Stateful VAD + endpointing over a PCM16 mono stream."""
 
     def __init__(self, config: VADConfig | None = None) -> None:
+        """Initialize voice activity detection and endpointing state."""
         self._cfg = config or VADConfig()
         self._frame_bytes = int(self._cfg.sample_rate * self._cfg.frame_ms / 1000) * BYTES_PER_SAMPLE
         self._preroll_frames = max(0, self._cfg.preroll_ms // self._cfg.frame_ms)

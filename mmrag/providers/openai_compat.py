@@ -34,10 +34,12 @@ class OpenAICompatChat:
     """Text completion via /chat/completions."""
 
     def __init__(self, client, model: str) -> None:
+        """Initialize the chat adapter with an API client and model name."""
         self._client = client
         self.model = model
 
     async def complete(self, system: str, user: str) -> ChatResult:
+        """Send a system and user prompt to the chat completions API."""
         response = await self._client.chat.completions.create(
             model=self.model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -52,10 +54,12 @@ class OpenAICompatVision:
     """Image understanding via /chat/completions with an image_url content part."""
 
     def __init__(self, client, model: str) -> None:
+        """Initialize the vision adapter with an API client and model name."""
         self._client = client
         self.model = model
 
     async def describe(self, image_data_url: str, instruction: str) -> ChatResult:
+        """Send an instruction and image data URL to the vision chat API."""
         response = await self._client.chat.completions.create(
             model=self.model,
             messages=[
@@ -78,17 +82,19 @@ class OpenAICompatEmbedder:
     """Embeddings via /embeddings (vectors re-ordered by index for safety)."""
 
     def __init__(self, client, model: str) -> None:
+        """Initialize the embedding adapter with an API client and model name."""
         self._client = client
         self.model = model
 
     async def embed(self, texts: list[str]) -> EmbedResult:
+        """Create embeddings and reorder returned vectors by their source index."""
         response = await self._client.embeddings.create(model=self.model, input=texts)
         ordered = sorted(response.data, key=lambda item: item.index)
         usage = getattr(response, "usage", None)
         tokens = (getattr(usage, "prompt_tokens", 0) or 0) if usage else 0
         return EmbedResult(
             vectors=[list(item.embedding) for item in ordered],
-            usage=Usage(input_tokens=tokens),
+            usage=Usage(inputTokens=tokens),
             model=self.model,
         )
 
@@ -101,10 +107,12 @@ class OpenAIWhisperSTT:
     """
 
     def __init__(self, client, model: str) -> None:
+        """Initialize the Whisper adapter with an API client and model name."""
         self._client = client
         self.model = model
 
     async def transcribe(self, audio: bytes, filename: str, mime: str) -> TranscriptResult:
+        """Upload a complete audio payload and return its transcription and duration."""
         response = await self._client.audio.transcriptions.create(
             model=self.model, file=(filename, audio, mime)
         )

@@ -45,6 +45,7 @@ def chunk_markdown(text: str, max_words: int = 120, overlap_words: int = 20) -> 
     new_words = 0  # words added since the last flush (excludes carried-over overlap)
 
     def flush(carry_overlap: bool) -> None:
+        """Append the current section buffer and prepare overlap for the next chunk."""
         nonlocal buffer, new_words
         if new_words > 0:
             chunks.append(TextChunk(text=" ".join(buffer), section=section))

@@ -97,6 +97,7 @@ class LexicalIndex:
     """A small BM25 index (k1=1.5, b=0.75) over chunk texts."""
 
     def __init__(self, k1: float = 1.5, b: float = 0.75) -> None:
+        """Initialize BM25 parameters and empty document statistics."""
         self._k1 = k1
         self._b = b
         self._doc_tokens: dict[str, list[str]] = {}
@@ -213,6 +214,7 @@ class KnowledgeIndex:
         pool = top_k * 3
 
         def allowed(chunk_id: str) -> bool:
+            """Return whether a retrieved chunk matches the requested modality."""
             return modality is None or self._chunks[chunk_id].modality == modality
 
         dense_scored = [

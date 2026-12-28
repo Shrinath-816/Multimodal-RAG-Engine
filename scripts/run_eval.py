@@ -34,6 +34,7 @@ from mmrag.pipeline import TicketInput  # noqa: E402
 
 
 async def run(args: argparse.Namespace) -> int:
+    """Run the golden-ticket evaluation and print aggregate accuracy and cost metrics."""
     settings = Settings.from_env()
     engine = await build_engine(settings)
     with open(args.golden, encoding="utf-8") as handle:
@@ -71,6 +72,7 @@ async def run(args: argparse.Namespace) -> int:
 
 
 def main() -> None:
+    """Parse evaluation arguments and execute the asynchronous golden-set runner."""
     parser = argparse.ArgumentParser(description="Evaluate extraction accuracy and cost on the golden set.")
     parser.add_argument("--golden", default="data/golden_tickets.json")
     parser.add_argument("--min-accuracy", type=float, default=0.5)

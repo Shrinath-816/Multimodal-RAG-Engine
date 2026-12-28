@@ -24,6 +24,7 @@ def make_png(width: int = 32, height: int = 32, rgb: tuple = (200, 60, 60), trai
     raw = row * height
 
     def chunk(tag: bytes, data: bytes) -> bytes:
+        """Encode one PNG chunk with a length prefix and CRC32 checksum."""
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
 
     return (

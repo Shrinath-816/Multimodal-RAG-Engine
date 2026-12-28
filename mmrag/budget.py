@@ -16,6 +16,7 @@ class TicketBudget:
     """Tracks spend for ONE ticket against a hard USD cap."""
 
     def __init__(self, max_cost_usd: float) -> None:
+        """Initialize a per-ticket budget with the supplied USD spending cap."""
         self._max = max_cost_usd
         self._spent = 0.0
 
