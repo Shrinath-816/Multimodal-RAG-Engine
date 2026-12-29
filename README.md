@@ -47,7 +47,7 @@ Statuses: `ok`, `needs_human_review`, `failed` (provider outage, HTTP 502),
 ## Layout
 `mmrag/` core (config, schemas, pricing, budget, ledger, metrics, security, providers/, ingest/, rag/,
 extraction, pipeline, api, dashboard, main) · `scripts/` eval + traffic simulator ·
-`data/` knowledge base + golden set · `tests/`.
+`data/` knowledge base + golden set (dummy) · `tests/`.
 
 
 
